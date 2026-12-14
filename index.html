@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>비엣골프투어 | 정해진 일정은 없습니다. 안 되는 것도 없습니다.</title>
+  <meta name="description" content="노가이드 · 총무 해방 · 현지가격 무제한 커스텀 베트남 골프 & 맞춤여행 컨시어지 비엣골프투어. 대표님 직접 1:1 카카오톡 상담." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --navy-950: #070C17;
+      --navy-900: #0B1221;
+      --navy-800: #111B30;
+      --navy-700: #182642;
+      --gold-300: #F0D68A;
+      --gold-400: #DFBC62;
+      --gold-500: #C9A23F;
+      --gold-border: rgba(223, 188, 98, 0.28);
+      --text-main: #F8FAFC;
+      --text-sub: #CBD5E1;
+      --text-muted: #94A3B8;
+      --kakao-bg: #FEE500;
+      --kakao-text: #191919;
+      --danger: #F87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background-color: var(--navy-950);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-bottom: 0;
+    }
+    .serif-en { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.16em; }
+
+    /* Container */
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 12, 23, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(223, 188, 98, 0.16);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text-main);
+    }
+    .vg-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1.5px solid var(--gold-400);
+      background: radial-gradient(circle at 30% 30%, #1C2B4B, #090F1D);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel', serif; font-weight: 700; font-size: 14px; color: var(--gold-300);
+      letter-spacing: 0.04em;
+      box-shadow: 0 0 18px rgba(223, 188, 98, 0.18);
+    }
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 10px; color: var(--gold-400); display: block; margin-top: -2px; }
+    nav.links { display: flex; align-items: center; gap: 26px; }
+    nav.links a {
+      color: var(--text-sub); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav.links a:hover { color: var(--gold-300); }
+    .nav-cta {
+      background: var(--kakao-bg); color: var(--kakao-text) !important;
+      font-weight: 800 !important; padding: 9px 16px; border-radius: 999px;
+      font-size: 13.5px !important; box-shadow: 0 4px 16px rgba(254, 229, 0, 0.22);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 88px 0 84px;
+      background:
+        linear-gradient(180deg, rgba(7, 12, 23, 0.72) 0%, rgba(11, 18, 33, 0.88) 60%, var(--navy-950) 100%),
+        url('assets/hero-golf.jpg') center/cover no-repeat;
+      border-bottom: 1px solid rgba(223, 188, 98, 0.14);
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(11, 18, 33, 0.72);
+      color: var(--gold-300); font-size: 11.5px; font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 800; line-height: 1.24; letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero h1 .gold {
+      background: linear-gradient(90deg, #F5E09E, #D8AF4B);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      font-size: clamp(15.5px, 2vw, 19px); color: var(--text-sub);
+      max-width: 660px; margin-bottom: 34px; font-weight: 400;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 13px; margin-bottom: 42px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 15px 26px; border-radius: 12px; font-size: 16px; font-weight: 800;
+      text-decoration: none; cursor: pointer; border: none; transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-kakao {
+      background: var(--kakao-bg); color: var(--kakao-text);
+      box-shadow: 0 10px 28px rgba(254, 229, 0, 0.25);
+    }
+    .btn-outline {
+      background: rgba(17, 27, 48, 0.82); color: var(--text-main);
+      border: 1px solid var(--gold-border);
+    }
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      max-width: 780px;
+    }
+    .trust-pill {
+      background: rgba(11, 18, 33, 0.78);
+      border: 1px solid rgba(223, 188, 98, 0.2);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .trust-pill strong { display: block; color: var(--gold-300); font-size: 14.5px; margin-bottom: 2px; }
+    .trust-pill span { color: var(--text-muted); font-size: 12.5px; }
+
+    /* Section Header */
+    section { padding: 78px 0; }
+    .sec-tag {
+      font-size: 12px; color: var(--gold-400); font-weight: 700; margin-bottom: 8px;
+      display: block;
+    }
+    .sec-title {
+      font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; letter-spacing: -0.025em;
+      line-height: 1.3; margin-bottom: 12px;
+    }
+    .sec-desc { color: var(--text-muted); font-size: 15.5px; margin-bottom: 36px; max-width: 640px; }
+
+    /* Comparison Section */
+    .compare-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+    }
+    .cmp-card {
+      border-radius: 18px; padding: 30px 26px;
+    }
+    .cmp-bad {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cmp-good {
+      background: linear-gradient(160deg, rgba(24, 38, 66, 0.95), rgba(11, 18, 33, 0.98));
+      border: 1.5px solid var(--gold-400);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), 0 0 28px rgba(223, 188, 98, 0.09);
+    }
+    .cmp-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 22px; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .cmp-head h3 { font-size: 19px; font-weight: 800; }
+    .badge-bad { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(248,113,113,0.14); color: var(--danger); font-weight: 700; }
+    .badge-good { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(223,188,98,0.18); color: var(--gold-300); font-weight: 700; }
+    .cmp-list { list-style: none; display: grid; gap: 15px; }
+    .cmp-list li { display: flex; gap: 11px; font-size: 15px; color: var(--text-sub); }
+    .cmp-good .cmp-list li { color: var(--text-main); font-weight: 500; }
+    .icon-x { color: var(--danger); font-weight: 800; flex-shrink: 0; }
+    .icon-ok { color: var(--gold-300); font-weight: 800; flex-shrink: 0; }
+
+    /* 4 Promises */
+    .bg-navy { background: var(--navy-900); border-top: 1px solid rgba(223,188,98,0.1); border-bottom: 1px solid rgba(223,188,98,0.1); }
+    .promise-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .promise-card {
+      background: var(--navy-800); border: 1px solid rgba(223, 188, 98, 0.22);
+      border-radius: 16px; padding: 26px 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .promise-card:hover { border-color: var(--gold-400); transform: translateY(-3px); }
+    .p-num {
+      display: inline-block; font-family: 'Cinzel', serif; font-weight: 700;
+      font-size: 13px; color: var(--navy-950); background: var(--gold-400);
+      padding: 3px 9px; border-radius: 6px; margin-bottom: 13px;
+    }
+    .promise-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: var(--text-main); }
+    .promise-card p.quote { color: var(--gold-300); font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .promise-card p.detail { color: var(--text-muted); font-size: 14px; }
+
+    /* 7 Regions Interactive */
+    .region-tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; }
+    .r-tab {
+      padding: 10px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 700;
+      background: var(--navy-800); color: var(--text-sub);
+      border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all 0.18s;
+    }
+    .r-tab.active, .r-tab:hover {
+      background: var(--gold-400); color: var(--navy-950); border-color: var(--gold-400);
+    }
+    .region-panel {
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-900));
+      border: 1px solid var(--gold-border); border-radius: 18px; padding: 30px 28px;
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px; align-items: center;
+    }
+    .region-panel h3 { font-size: 24px; font-weight: 800; margin-bottom: 10px; color: var(--gold-300); }
+    .region-panel p { color: var(--text-sub); font-size: 15px; margin-bottom: 16px; }
+    .region-meta { display: grid; gap: 10px; }
+    .meta-row {
+      background: rgba(7, 12, 23, 0.55); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px; padding: 12px 15px; font-size: 14px;
+    }
+    .meta-row span { color: var(--gold-400); font-weight: 700; margin-right: 8px; }
+
+    /* Shorts Showcase */
+    .shorts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .short-card {
+      background: var(--navy-800); border: 1px solid rgba(223, 188, 98, 0.22);
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .short-card:hover { transform: translateY(-3px); border-color: var(--gold-400); }
+    .short-thumb {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #070C17;
+      cursor: pointer; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .short-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: transform 0.3s, opacity 0.3s; }
+    .short-thumb:hover img { transform: scale(1.04); opacity: 1; }
+    .play-btn {
+      position: absolute; width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(11, 18, 33, 0.82); border: 2px solid var(--gold-400);
+      color: var(--gold-300); font-size: 24px; display: flex; align-items: center; justify-content: center;
+      padding-left: 4px; box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .short-thumb:hover .play-btn { transform: scale(1.08); background: var(--gold-400); color: var(--navy-950); }
+    .short-body { padding: 20px 22px; }
+    .short-ep { font-size: 12px; color: var(--gold-400); font-weight: 700; margin-bottom: 6px; display: block; }
+    .short-body h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; line-height: 1.4; }
+    .short-body p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; }
+    .short-actions { display: flex; gap: 14px; align-items: center; }
+    .short-link { color: var(--gold-300); font-size: 13.5px; font-weight: 700; text-decoration: none; cursor: pointer; background: none; border: none; padding: 0; font-family: inherit; }
+
+    /* Video Lightbox Modal (Clean Close & Instant Audio Stop!) */
+    .video-modal {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(5, 9, 18, 0.92); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .video-modal.open { display: flex; }
+    .video-modal-box {
+      position: relative; width: 100%; max-width: 390px;
+      background: var(--navy-900); border: 1.5px solid var(--gold-400);
+      border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    }
+    .video-modal-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .video-modal-title { font-size: 14px; font-weight: 700; color: var(--gold-300); }
+    .video-close-btn {
+      background: rgba(255,255,255,0.12); color: #fff; border: none;
+      border-radius: 8px; padding: 6px 12px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .video-close-btn:hover { background: var(--gold-400); color: var(--navy-950); }
+    .video-modal-frame { position: relative; width: 100%; aspect-ratio: 9 / 16; background: #000; }
+    .video-modal-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* Interactive Inquiry Builder */
+    .builder-box {
+      background:
+        linear-gradient(145deg, rgba(17, 27, 48, 0.96), rgba(7, 12, 23, 0.96)),
+        url('assets/night-vietnam.jpg') center/cover no-repeat;
+      border: 1.5px solid var(--gold-400); border-radius: 22px; padding: 36px 30px;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.5);
+    }
+    .b-group { margin-bottom: 22px; }
+    .b-label { font-size: 14px; font-weight: 700; color: var(--gold-300); margin-bottom: 10px; display: block; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
+      background: rgba(255,255,255,0.06); color: var(--text-sub);
+      border: 1px solid rgba(255,255,255,0.12); cursor: pointer; transition: all 0.15s;
+    }
+    .chip.selected { background: var(--gold-400); color: var(--navy-950); border-color: var(--gold-400); font-weight: 800; }
+    .preview-msg {
+      background: rgba(7, 12, 23, 0.85); border: 1px solid rgba(223,188,98,0.28);
+      border-radius: 12px; padding: 15px 18px; font-size: 14.5px; color: var(--text-main);
+      margin-bottom: 20px; white-space: pre-line;
+    }
+    .toast {
+      display: none; margin-top: 12px; font-size: 13.5px; color: var(--gold-300); font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 46px 0 34px; color: var(--text-muted); font-size: 13.5px;
+    }
+    .footer-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px; }
+    .channel-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+    .channel-links a { color: var(--text-sub); text-decoration: none; font-size: 13px; }
+    .channel-links a:hover { color: var(--gold-300); }
+
+    /* Mobile Sticky CTA Bar */
+    .mobile-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(7, 12, 23, 0.95); backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(223, 188, 98, 0.25);
+      padding: 10px 14px;
+      display: none;
+      grid-template-columns: 1.4fr 1fr; gap: 10px;
+    }
+    .mobile-bar a {
+      text-align: center; padding: 12px 10px; border-radius: 10px;
+      font-weight: 800; font-size: 14.5px; text-decoration: none;
+    }
+    .mb-kakao { background: var(--kakao-bg); color: var(--kakao-text); }
+    .mb-call { background: var(--navy-700); color: var(--text-main); border: 1px solid var(--gold-border); }
+
+    @media (max-width: 820px) {
+      body { padding-bottom: 76px; word-break: keep-all; }
+      .wrap { padding: 0 16px; }
+      .brand-sub { display: none; }
+      .nav-cta { padding: 8px 12px; font-size: 12.5px !important; }
+      nav.links a:not(.nav-cta) { display: none; }
+      .mobile-bar { display: grid; }
+      .trust-strip, .compare-grid, .promise-grid, .region-panel, .shorts-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 48px 0 52px; }
+      .btn { width: 100%; font-size: 15px; padding: 14px 16px; }
+      section { padding: 52px 0; }
+      .builder-box { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="wrap nav-inner">
+      <a href="#" class="brand">
+        <div class="vg-badge">VG</div>
+        <div>
+          <span class="brand-title">비엣골프투어</span>
+          <span class="brand-sub serif-en">VIETNAM BESPOKE CONCIERGE</span>
+        </div>
+      </a>
+      <nav class="links">
+        <a href="#compare">패키지와 다른 점</a>
+        <a href="#promises">4대 약속</a>
+        <a href="#regions">7대 지역</a>
+        <a href="#shorts">숏폼 영상</a>
+        <a href="https://open.kakao.com/o/sISqYF0i" target="_blank" class="nav-cta">💬 카톡 1:1 상담</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-eyebrow serif-en">VIETNAM PRIVATE GOLF &amp; CUSTOM TRAVEL</div>
+      <h1>
+        정해진 일정은 없습니다.<br />
+        <span class="gold">안 되는 것도 없습니다.</span>
+      </h1>
+      <p class="lead">
+        강제 쇼핑도, 따라다니는 가이드 눈치도, 총무 혼자 고생하는 여행도 이제 끝.<br />
+        <strong>가이드는 따라다니지 않습니다.</strong> 대신 뒤에서 골프·전용차·로컬맛집·마사지까지 모든 걸 해결해 드립니다.
+      </p>
+      <div class="cta-row">
+        <a href="https://open.kakao.com/o/sISqYF0i" target="_blank" class="btn btn-kakao">
+          💬 대표님 직접 카톡 1:1 상담 열기
+        </a>
+        <a href="tel:010-3154-6100" class="btn btn-outline">
+          📞 대표 직통 010-3154-6100
+        </a>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-pill">
+          <strong>노가이드 · 총무 해방</strong>
+          <span>총무님도 라운딩만 편하게 즐기세요</span>
+        </div>
+        <div class="trust-pill">
+          <strong>현지가격 무제한 커스텀</strong>
+          <span>거품 없는 현지 직거래 맞춤 견적</span>
+        </div>
+        <div class="trust-pill">
+          <strong>원스톱 백오피스 대행</strong>
+          <span>골프·맛집·마사지·돌발 변경 즉시 해결</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Section -->
+  <section id="compare">
+    <div class="wrap">
+      <span class="sec-tag serif-en">WHY VIET GOLF TOUR</span>
+      <h2 class="sec-title">기존 패키지 골프와 완전히 다릅니다</h2>
+      <p class="sec-desc">해외 골프여행 가본 분들이 가장 치를 떠는 불편함만 쏙 빼고, 자유와 편안함만 채웠습니다.</p>
+
+      <div class="compare-grid">
+        <div class="cmp-card cmp-bad">
+          <div class="cmp-head">
+            <h3>일반 패키지 골프</h3>
+            <span class="badge-bad">불편한 정형화</span>
+          </div>
+          <ul class="cmp-list">
+            <li><span class="icon-x">✕</span> 라운딩 끝나면 강제 건강식품·라텍스 쇼핑센터 1시간</li>
+            <li><span class="icon-x">✕</span> 깃발 든 가이드 눈치 보며 모르는 단체객과 이동</li>
+            <li><span class="icon-x">✕</span> 베트남까지 가서 매일 똑같은 단체 한식당 식사</li>
+            <li><span class="icon-x">✕</span> 비가 오거나 피곤해도 정해진 일정 변경 불가</li>
+            <li><span class="icon-x">✕</span> 자유여행으로 가면 총무 혼자 예약·동선 떠안고 폭발</li>
+          </ul>
+        </div>
+
+        <div class="cmp-card cmp-good">
+          <div class="cmp-head">
+            <h3>비엣골프투어</h3>
+            <span class="badge-good">VIP 노가이드 커스텀</span>
+          </div>
+          <ul class="cmp-list">
+            <li><span class="icon-ok">✓</span> <strong>쇼핑 강요 0회</strong> — 원하시는 곳만 100% 자유 선택</li>
+            <li><span class="icon-ok">✓</span> <strong>노가이드 프라이빗</strong> — 우리 일행만의 전용 차량 이동</li>
+            <li><span class="icon-ok">✓</span> <strong>진짜 로컬 맛집·야시장</strong> — 검증된 현지 맛집 연결</li>
+            <li><span class="icon-ok">✓</span> <strong>당일 일정 변경도 OK</strong> — 오후 티업·마사지 즉각 조율</li>
+            <li><span class="icon-ok">✓</span> <strong>총무 완전 해방</strong> — 대표님 직통 백오피스가 뒤에서 전부 해결</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Promises -->
+  <section id="promises" class="bg-navy">
+    <div class="wrap">
+      <span class="sec-tag serif-en">OUR 4 PROMISES</span>
+      <h2 class="sec-title">비엣골프투어가 약속하는 4가지 기준</h2>
+      <p class="sec-desc">남들의 여행을 복사하지 않습니다. 일행의 취향과 페이스에 맞춰 처음부터 끝까지 설계합니다.</p>
+
+      <div class="promise-grid">
+        <div class="promise-card">
+          <span class="p-num">01</span>
+          <h3>현지가격 · 무제한 커스텀</h3>
+          <p class="quote">“정해진 일정은 없습니다. 안 되는 것도 없습니다.”</p>
+          <p class="detail">불필요한 패키지 중간 마진 없이, 현지가격 기준으로 골프장·호텔·차량·일정을 원하시는 대로 조합합니다.</p>
+        </div>
+        <div class="promise-card">
+          <span class="p-num">02</span>
+          <h3>개인별 베트남 스토리</h3>
+          <p class="quote">“남들의 여행이 아닌, 당신만의 베트남 스토리를 만듭니다.”</p>
+          <p class="detail">골프 집중형, 미식·야시장형, 휴양·풀빌라형까지 우리 모임만의 색깔에 맞는 동선을 짜드립니다.</p>
+        </div>
+        <div class="promise-card">
+          <span class="p-num">03</span>
+          <h3>노가이드 · 총무 해방</h3>
+          <p class="quote">“가이드는 따라다니지 않습니다. 대신 뒤에서 모든 걸 해결해 드립니다.”</p>
+          <p class="detail">현장에서는 우리끼리 편하게 놀고, 공항 픽업·티타임·식당 예약·돌발 상황은 카톡 한 통으로 뒤에서 처리합니다.</p>
+        </div>
+        <div class="promise-card">
+          <span class="p-num">04</span>
+          <h3>원스톱 백오피스 대행</h3>
+          <p class="quote">“원하시는 건 뭐든 다 해드립니다.”</p>
+          <p class="detail">명문 구장 부킹, 전용 차량, 로컬 맛집, 마사지, 야시장 투어, 항공·호텔 추천까지 한 번에 끝냅니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Vietnam Regions -->
+  <section id="regions">
+    <div class="wrap">
+      <span class="sec-tag serif-en">7 DESTINATIONS</span>
+      <h2 class="sec-title">베트남 7대 골프·여행 지역 한눈에 보기</h2>
+      <p class="sec-desc">원하시는 지역을 눌러 핵심 골프·여행 포인트를 확인해 보세요.</p>
+
+      <div class="region-tabs" id="regionTabs">
+        <button class="r-tab active" data-region="hanoi">하노이</button>
+        <button class="r-tab" data-region="danang">다낭 · 호이안</button>
+        <button class="r-tab" data-region="nhatrang">나트랑</button>
+        <button class="r-tab" data-region="hcmc">호치민</button>
+        <button class="r-tab" data-region="phuquoc">푸꾸옥</button>
+        <button class="r-tab" data-region="dalat">달랏</button>
+        <button class="r-tab" data-region="haiphong">하이퐁</button>
+      </div>
+
+      <div class="region-panel" id="regionPanel">
+        <div>
+          <h3 id="rTitle">하노이 (Hanoi)</h3>
+          <p id="rDesc">겨울철 가장 선선한 기온과 압도적인 가성비로 사랑받는 북부 골프 성지. 명문 코스 라운딩과 하노이 구시가지 로컬 미식을 함께 즐기기 좋습니다.</p>
+          <a id="rCta" href="https://open.kakao.com/o/sISqYF0i" target="_blank" class="btn btn-kakao" style="padding:12px 20px; font-size:14.5px;">
+            💬 하노이 맞춤 견적 바로 문의하기
+          </a>
+        </div>
+        <div class="region-meta">
+          <div class="meta-row"><span>추천 시기</span><strong id="rSeason">11월 ~ 4월 (선선한 건기)</strong></div>
+          <div class="meta-row"><span>핵심 포인트</span><strong id="rGolf">피닉스 · 스카이레이크 · 롱비엔 등 명문 다수</strong></div>
+          <div class="meta-row"><span>어울리는 모임</span><strong id="rVibe">가성비 3박 5일 골프 모임 · 미식 투어</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Viral Shorts Section -->
+  <section id="shorts" class="bg-navy">
+    <div class="wrap">
+      <span class="sec-tag serif-en">VIET GOLF TOUR SHORTS</span>
+      <h2 class="sec-title">40초 만에 보는 비엣골프투어 스토리</h2>
+      <p class="sec-desc">골프 모임 친구들이 베트남에서 겪는 리얼 에피소드로 비엣골프투어의 차이를 확인해 보세요.</p>
+
+      <div class="shorts-grid">
+        <div class="short-card">
+          <div class="short-thumb" onclick="openVideo('uCy2mvmNNqM', '비엣골프투어 2편 · 노가이드 총무 해방')">
+            <img src="assets/thumb_ep02.png" alt="비엣골프투어 2편 썸네일" />
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="short-body">
+            <span class="short-ep">EPISODE 02 · 인기 급상승</span>
+            <h3>골프 모임 총무가 베트남에서 "나 그냥 한국 갈래!!" 폭발한 이유 😂</h3>
+            <p>공항 픽업, 환전, 티업 변경, 저녁 밥까지 혼자 떠안은 총무님 — 이제 뒤에서 다 해결해 드립니다.</p>
+            <div class="short-actions">
+              <button type="button" class="short-link" onclick="openVideo('uCy2mvmNNqM', '비엣골프투어 2편 · 노가이드 총무 해방')">▶ 바로 재생하기</button>
+              <a href="https://youtu.be/uCy2mvmNNqM" target="_blank" class="short-link" style="color:var(--text-muted);">유튜브 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="short-card">
+          <div class="short-thumb" onclick="openVideo('o2z1oV1zR7k', '비엣골프투어 1편 · 포차 대동단결')">
+            <img src="assets/thumb_ep01.png" alt="비엣골프투어 1편 썸네일" />
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="short-body">
+            <span class="short-ep">EPISODE 01 · 시리즈 시작</span>
+            <h3>남자 넷이 술자리에서 여행 얘기하다가 "난..." 한마디에 대동단결한 이유 😂</h3>
+            <p>골프, 로컬 맛집, 마사지 — 각자 원하는 게 달라도 한 번에 해결되는 무제한 커스텀 베트남 여행.</p>
+            <div class="short-actions">
+              <button type="button" class="short-link" onclick="openVideo('o2z1oV1zR7k', '비엣골프투어 1편 · 포차 대동단결')">▶ 바로 재생하기</button>
+              <a href="https://youtu.be/o2z1oV1zR7k" target="_blank" class="short-link" style="color:var(--text-muted);">유튜브 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="short-card">
+          <div class="short-thumb" style="cursor:default;">
+            <img src="assets/thumb_ep03.png" alt="비엣골프투어 3편 썸네일" style="opacity:0.92;" />
+          </div>
+          <div class="short-body">
+            <span class="short-ep">EPISODE 03 · 다음 주 공개 예정</span>
+            <h3>베트남 골프 왔는데 건강식품 매장 1시간 감금당한 4인방의 반란 😂</h3>
+            <p>강제 쇼핑·단체 한식당 탈출! 현지가격으로 즐기는 진짜 베트남 로컬 해산물·야시장 반전 스토리.</p>
+            <div class="short-actions">
+              <a href="https://www.youtube.com/@vietgolftour" target="_blank" class="short-link">유튜브 채널 구독하고 알림받기 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Quick Consultation Builder -->
+  <section id="consult">
+    <div class="wrap">
+      <div class="builder-box">
+        <span class="sec-tag serif-en">QUICK 1:1 CONCIERGE</span>
+        <h2 class="sec-title">10초 만에 대표님께 바로 물어보세요</h2>
+        <p class="sec-desc" style="margin-bottom:26px;">원하시는 조건만 톡톡 누르면 상담 문구가 자동 완성됩니다. 부담 없이 편하게 물어보세요!</p>
+
+        <div class="b-group">
+          <span class="b-label">1. 희망 지역 선택</span>
+          <div class="chip-row" data-group="region">
+            <button class="chip selected">하노이</button>
+            <button class="chip">다낭·호이안</button>
+            <button class="chip">나트랑</button>
+            <button class="chip">호치민</button>
+            <button class="chip">푸꾸옥</button>
+            <button class="chip">달랏</button>
+            <button class="chip">하이퐁</button>
+            <button class="chip">추천받고 싶어요</button>
+          </div>
+        </div>
+
+        <div class="b-group">
+          <span class="b-label">2. 예상 인원</span>
+          <div class="chip-row" data-group="people">
+            <button class="chip">2명</button>
+            <button class="chip selected">4명 (1팀)</button>
+            <button class="chip">8명 (2팀)</button>
+            <button class="chip">12명 이상 단체</button>
+          </div>
+        </div>
+
+        <div class="b-group">
+          <span class="b-label">3. 원하시는 스타일 (복수 선택 가능)</span>
+          <div class="chip-row" data-group="style" data-multi="true">
+            <button class="chip selected">노가이드 골프 집중</button>
+            <button class="chip selected">로컬 맛집·야시장</button>
+            <button class="chip">마사지·휴양</button>
+            <button class="chip">전용차·공항 픽업</button>
+            <button class="chip">야간 골프 포함</button>
+          </div>
+        </div>
+
+        <div class="preview-msg" id="previewMsg"></div>
+
+        <div class="cta-row" style="margin-bottom:0;">
+          <button type="button" class="btn btn-kakao" id="copyAndOpen">
+            💬 위 내용 복사하고 카톡 1:1 상담 바로 열기
+          </button>
+          <a href="tel:010-3154-6100" class="btn btn-outline">
+            📞 전화로 바로 물어보기 (010-3154-6100)
+          </a>
+        </div>
+        <div class="toast" id="copyToast">✓ 상담 문구가 복사되었습니다! 열린 카카오톡 창에 붙여넣기만 해주세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap footer-flex">
+      <div>
+        <strong style="color:var(--text-main); font-size:15px;">비엣골프투어 (Viet Golf Tour)</strong><br />
+        대표 직통 전화: 010-3154-6100 &nbsp;|&nbsp; 이메일: hj17hs@gmail.com<br />
+        카카오톡 1:1 상담: <a href="https://open.kakao.com/o/sISqYF0i" target="_blank" style="color:var(--gold-300);">open.kakao.com/o/sISqYF0i</a>
+      </div>
+      <div>
+        <div style="color:var(--gold-400); font-weight:700; margin-bottom:4px;">공식 채널 바로가기</div>
+        <div class="channel-links">
+          <a href="https://www.youtube.com/@vietgolftour" target="_blank">유튜브</a>
+          <a href="https://www.instagram.com/vitettour/" target="_blank">인스타그램</a>
+          <a href="https://blog.naver.com/hj17hs" target="_blank">네이버 블로그</a>
+          <a href="https://cafe.naver.com/viettour1" target="_blank">네이버 카페</a>
+          <a href="https://www.threads.com/@vitettour" target="_blank">스레드</a>
+          <a href="https://x.com/hj17hs" target="_blank">X</a>
+          <a href="https://www.facebook.com/profile.php?id=61597289091507" target="_blank">페이스북</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video Lightbox Modal -->
+  <div class="video-modal" id="videoModal" onclick="if(event.target===this) closeVideo()">
+    <div class="video-modal-box">
+      <div class="video-modal-top">
+        <span class="video-modal-title" id="videoModalTitle">비엣골프투어 숏폼</span>
+        <button type="button" class="video-close-btn" onclick="closeVideo()">← 뒤로가기 / 닫기 ✕</button>
+      </div>
+      <div class="video-modal-frame">
+        <iframe id="videoModalIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Bottom CTA -->
+  <div class="mobile-bar">
+    <a href="https://open.kakao.com/o/sISqYF0i" target="_blank" class="mb-kakao">💬 카톡 1:1 바로 상담</a>
+    <a href="tel:010-3154-6100" class="mb-call">📞 전화 상담</a>
+  </div>
+
+  <script>
+    const regions = {
+      hanoi: {
+        title: "하노이 (Hanoi)",
+        desc: "겨울철 선선한 기온과 뛰어난 가성비로 사랑받는 북부 골프 성지. 명문 코스 라운딩과 하노이 구시가지 로컬 미식을 함께 즐기기 좋습니다.",
+        season: "11월 ~ 4월 (선선한 건기)",
+        golf: "피닉스 · 스카이레이크 · 롱비엔 등 명문 다수",
+        vibe: "가성비 3박 5일 골프 모임 · 미식 투어"
+      },
+      danang: {
+        title: "다낭 · 호이안 (Da Nang & Hoi An)",
+        desc: "에메랄드빛 해변과 세계적인 링크스 코스가 어우러진 베트남 대표 휴양 골프지. 라운딩 후 바나힐·호이안 야경과 해산물 맛집 코스가 인기입니다.",
+        season: "2월 ~ 8월 (맑은 건기)",
+        golf: "바나힐 · BRG 다낭 · 호이아나 쇼어스 · 몽고메리",
+        vibe: "프리미엄 리조트 휴양 + 명문 코스 투어"
+      },
+      nhatrang: {
+        title: "나트랑 (Nha Trang)",
+        desc: "연중 온화한 날씨와 탁 트인 오션뷰 코스로 인기가 높은 해변 휴양지. 라운딩 후 쩐푸 야시장과 씨푸드, 마사지 동선이 특히 편리합니다.",
+        season: "1월 ~ 8월 (연중 맑은 날 많음)",
+        golf: "KN 골프링크스 · 다이아몬드베이 · 빈펄 골프 나트랑",
+        vibe: "오션뷰 골프 + 야시장·해산물 힐링 여행"
+      },
+      hcmc: {
+        title: "호치민 (Ho Chi Minh City)",
+        desc: "활기찬 사이공 밤문화와 공항 15분 거리의 36홀 전 홀 야간 라이트 구장까지! 짧은 일정에도 꽉 찬 라운딩과 미식을 즐길 수 있습니다.",
+        season: "12월 ~ 4월 (쾌적한 건기)",
+        golf: "탄손녓 36홀(야간) · 트윈도브스 · 송베 · 롱탄",
+        vibe: "야간 골프 · 시내 럭셔리 호텔 · 미식/밤문화"
+      },
+      phuquoc: {
+        title: "푸꾸옥 (Phu Quoc)",
+        desc: "30일 무비자 직항으로 떠나는 베트남의 진주. 프라이빗 풀빌라 리조트 휴양과 18홀 링크스·파크랜드 골프를 여유롭게 누릴 수 있습니다.",
+        season: "11월 ~ 4월 (건조하고 맑은 건기)",
+        golf: "에스추리 붕바우(야간 가능) · 빈펄 골프 푸꾸옥",
+        vibe: "부부 동반 · 프리미엄 풀빌라 휴양 골프"
+      },
+      dalat: {
+        title: "달랏 (Da Lat)",
+        desc: "해발 1,500m 고원지대의 '영원한 봄의 도시'. 한여름에도 서늘한 가을 날씨 속에서 소나무 숲 페어웨이를 걷는 특별한 라운딩을 경험하세요.",
+        season: "연중 내내 선선 (12월 ~ 3월 최적)",
+        golf: "달랏 팰리스 · 삼투옌람 · 달랏 1200",
+        vibe: "무더위 탈출 · 여름철 쾌적한 고원 골프"
+      },
+      haiphong: {
+        title: "하이퐁 (Hai Phong)",
+        desc: "인천 직항과 하롱베이 근접성, 붐비지 않는 여유로운 티타임이 매력적인 북부 숨은 명소. 하롱베이 크루즈와 연계한 맞춤 일정이 인기입니다.",
+        season: "11월 ~ 3월 (쾌적한 겨울 건기)",
+        golf: "소노펠리체 하이퐁 · 루비트리 · 빈펄 부옌",
+        vibe: "여유로운 황제 골프 · 하롱베이 연계 투어"
+      }
+    };
+
+    document.querySelectorAll('.r-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.r-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const d = regions[btn.dataset.region];
+        document.getElementById('rTitle').textContent = d.title;
+        document.getElementById('rDesc').textContent = d.desc;
+        document.getElementById('rSeason').textContent = d.season;
+        document.getElementById('rGolf').textContent = d.golf;
+        document.getElementById('rVibe').textContent = d.vibe;
+        document.getElementById('rCta').textContent = `💬 ${btn.textContent} 맞춤 견적 바로 문의하기`;
+      });
+    });
+
+    function updatePreview() {
+      const reg = document.querySelector('[data-group="region"] .selected')?.textContent || '추천받고 싶어요';
+      const ppl = document.querySelector('[data-group="people"] .selected')?.textContent || '4명';
+      const styles = [...document.querySelectorAll('[data-group="style"] .selected')].map(el => el.textContent).join(', ') || '맞춤 상담 희망';
+      document.getElementById('previewMsg').textContent =
+        `안녕하세요 비엣골프투어 대표님! 랜딩페이지 보고 문의드립니다.\n• 희망 지역: ${reg}\n• 예상 인원: ${ppl}\n• 희망 스타일: ${styles}\n현지가격 맞춤 일정 상담 부탁드립니다!`;
+    }
+
+    document.querySelectorAll('.chip-row').forEach(row => {
+      const multi = row.dataset.multi === 'true';
+      row.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          if (multi) {
+            chip.classList.toggle('selected');
+          } else {
+            row.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+            chip.classList.add('selected');
+          }
+          updatePreview();
+        });
+      });
+    });
+    updatePreview();
+
+    document.getElementById('copyAndOpen').addEventListener('click', async () => {
+      const txt = document.getElementById('previewMsg').textContent;
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      document.getElementById('copyToast').style.display = 'block';
+      window.open('https://open.kakao.com/o/sISqYF0i', '_blank');
+    });
+
+    function openVideo(ytId, title) {
+      if (location.protocol === 'file:') {
+        window.open(`https://www.youtube.com/shorts/${ytId}`, '_blank');
+        return;
+      }
+      document.getElementById('videoModalTitle').textContent = title;
+      document.getElementById('videoModalIframe').src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+      document.getElementById('videoModal').classList.add('open');
+    }
+    function closeVideo() {
+      document.getElementById('videoModalIframe').src = '';
+      document.getElementById('videoModal').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeVideo(); });
+  </script>
+</body>
+</html>
