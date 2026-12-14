@@ -775,11 +775,26 @@
       document.getElementById('videoModalTitle').textContent = title;
       document.getElementById('videoModalIframe').src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
       document.getElementById('videoModal').classList.add('open');
+      if (!history.state || !history.state.videoModal) {
+        history.pushState({ videoModal: true }, '', '#video');
+      }
     }
-    function closeVideo() {
+    function hideVideoModalOnly() {
       document.getElementById('videoModalIframe').src = '';
       document.getElementById('videoModal').classList.remove('open');
     }
+    function closeVideo() {
+      if (history.state && history.state.videoModal) {
+        history.back();
+      } else {
+        hideVideoModalOnly();
+      }
+    }
+    window.addEventListener('popstate', () => {
+      if (document.getElementById('videoModal').classList.contains('open')) {
+        hideVideoModalOnly();
+      }
+    });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeVideo(); });
   </script>
 </body>
