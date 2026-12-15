@@ -756,11 +756,19 @@
     });
     updatePreview();
 
+    const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    const kakaoConsultUrl = isMobileDevice ? 'https://pf.kakao.com/_eVGjX/chat' : 'https://pf.kakao.com/_eVGjX';
+    if (!isMobileDevice) {
+      document.querySelectorAll('a[href="https://pf.kakao.com/_eVGjX/chat"]').forEach(a => {
+        a.href = kakaoConsultUrl;
+      });
+    }
+
     document.getElementById('copyAndOpen').addEventListener('click', async () => {
       const txt = document.getElementById('previewMsg').textContent;
       try { await navigator.clipboard.writeText(txt); } catch {}
       document.getElementById('copyToast').style.display = 'block';
-      window.open('https://pf.kakao.com/_eVGjX/chat', '_blank');
+      window.open(kakaoConsultUrl, '_blank');
     });
 
     function openVideo(ytId, title) {
