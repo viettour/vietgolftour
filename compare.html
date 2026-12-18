@@ -193,6 +193,25 @@
     .toast {
       margin-top: 12px; font-size: 13px; color: var(--ok); font-weight: 700; display: none;
     }
+    .pc-qr-box {
+      display: none;
+      margin: 20px auto 0;
+      max-width: 460px;
+      background: rgba(7, 12, 23, 0.72);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-align: left;
+      gap: 16px;
+      align-items: center;
+    }
+    .pc-qr-box.show { display: flex; }
+    .pc-qr-box img {
+      width: 112px; height: 112px; border-radius: 10px;
+      background: #FFFFFF; padding: 6px; flex-shrink: 0;
+    }
+    .pc-qr-box h3 { font-size: 14.5px; color: var(--gold-300); margin-bottom: 5px; }
+    .pc-qr-box p { font-size: 12.8px; color: var(--text-sub); line-height: 1.55; }
 
     @media (max-width: 640px) {
       .check-grid, .form-grid { grid-template-columns: 1fr; }
@@ -327,6 +346,16 @@
         </button>
       </div>
       <div class="toast" id="copyToast">✓ 접수번호가 복사되었습니다! 열린 카카오 공식채널을 친구 추가한 뒤 채팅창에 붙여넣기 해주세요.</div>
+      <div class="pc-qr-box" id="pcQrBox">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fpf.kakao.com%2F_eVGjX" alt="비엣골프투어 카카오톡 공식채널 QR 코드" />
+        <div>
+          <h3>📱 PC에서 웹 로그인이 번거로우신가요?</h3>
+          <p>
+            <strong>방법 1:</strong> 휴대폰 카메라로 왼쪽 QR을 찍으면 바로 채널 추가됩니다.<br />
+            <strong>방법 2:</strong> 켜두신 PC 카카오톡 상단 돋보기에서 <strong>「비엣골프투어」</strong> 검색 → 채널 추가 → 채팅창에 <strong>Ctrl+V</strong>!
+          </p>
+        </div>
+      </div>
       <p style="margin-top:16px; font-size:12.5px; color:var(--text-muted);">
         ※ 채널 친구 추가 후 접수번호를 남겨주셔야 1:1 비공개 비교 리포트를 발송해 드릴 수 있습니다.
       </p>
@@ -448,6 +477,7 @@
       document.getElementById("compareForm").style.display = "none";
       document.getElementById("receiptCode").textContent = currentCode;
       document.getElementById("resultBox").classList.add("show");
+      if (!isMobile) document.getElementById("pcQrBox").classList.add("show");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
